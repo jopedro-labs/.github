@@ -26,5 +26,5 @@ Any other context, mockups, or references that support this request.
 
 **Checklist**
 - [ ] I have searched existing issues and this has not already been requested.
-- [ ] This feature aligns with the project's stated scope (portfolio tracking, opportunity scoring, reporting).
+- [ ] This feature aligns with the project's stated scope.
 - [ ] I have not included any credentials or personal data in this request.

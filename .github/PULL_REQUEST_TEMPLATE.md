@@ -1,6 +1,8 @@
 ## Summary
 
-<!-- Explain *why* this change is needed, not just what it does. -->
+<Explain *why* this change is needed, the problem solved, and the expected impact.>
+
+Closes #
 
 ## Changes
 
@@ -9,21 +11,27 @@
 
 ## Type of Change
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor / cleanup
-- [ ] Documentation
-- [ ] CI / tooling
+- [ ] Bug fix (`fix`)
+- [ ] New feature (`feat`)
+- [ ] Refactor / cleanup (`refactor`)
+- [ ] Documentation / rules (`docs`)
+- [ ] CI / workflows / tooling (`ci` / `chore`)
+- [ ] Breaking change (requires migration or config updates)
 
-## Quality Gates
+## Repository & Scope Impact
 
-- [ ] `make format` — formatter passed
-- [ ] `make lint` — linter and type-check passed
-- [ ] `make security-check` — Bandit + pip-audit passed
-- [ ] `make test` — all tests pass, coverage did not regress
+- [ ] Updates `AUDIT.md` (or confirmed no audit-tracked changes require updates)
+- [ ] Updates `.env.example` / configuration defaults (if new settings or thresholds were added)
+- [ ] Updates rules, agent instructions, or technical documentation (in English)
+- [ ] Affects scheduled workflows / canary monitors / external integrations (Google Drive, JustETF, Yahoo Finance, Gemini)
 
-## Checklist
+## Verification & Quality Gates
 
-- [ ] No credentials, API keys, tokens, or personal financial data included.
-- [ ] Tests use mock data — no live external endpoints called.
-- [ ] PR is focused on a single concern.
+- [ ] All applicable `make` quality targets were executed and passed locally
+
+## Security & Data Isolation Checklist
+
+- [ ] No credentials, API keys, OAuth tokens, webhooks, or personal financial data (`finances.db`, `snapshots/`, `reports/`, `input/`, `data/*.json`) included.
+- [ ] All tests use mocks or ephemeral fixtures (`tmp_path` / `:memory:`) — no live external API calls.
+- [ ] All code, docstrings, comments, and technical documentation are written in English with full type annotations.
+- [ ] PR is focused on a single, well-scoped concern.
