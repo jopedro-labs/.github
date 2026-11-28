@@ -33,14 +33,6 @@ What actually happened. Include error messages, stack traces, or terminal output
 | Repository / version  |    |
 | Command / Make target |    |
 
-## Quality Gate Output
-
-<!-- Paste the output of `make quality` if relevant -->
-
-```
-make quality
-```
-
 ## Additional Context
 
 Any other context, screenshots, or logs that may help diagnose the issue.

@@ -8,8 +8,10 @@ Each repository may define its own specific contributing guidelines. This docume
 
 - Keep contributions focused and atomic — one concern per Pull Request.
 - Every PR must have a clear title and description explaining *why* the change is needed.
-- Never commit credentials, API keys, tokens, or personal data of any kind.
-- Use mock data in tests — unit tests must not call live external endpoints.
+- Never commit credentials, API keys, OAuth tokens, webhooks, or personal data of any kind.
+- Use mock data or ephemeral fixtures (`tmp_path` / `:memory:`) in tests — unit tests must not call live external endpoints.
+- Write all code, docstrings, comments, and technical documentation in English with full type annotations on variables and function signatures.
+- Keep `AUDIT.md` synchronized when modifying code, data models, configuration, scripts, tests, or workflows, unless explicitly bypassed.
 
 ## Quality Gates
 
