@@ -8,14 +8,14 @@ Each repository may define its own specific contributing guidelines. This docume
 
 - Keep contributions focused and atomic — one concern per Pull Request.
 - Every PR must have a clear title and description explaining *why* the change is needed.
-- Never commit credentials, API keys, OAuth tokens, webhooks, or personal data of any kind.
+- Never commit credentials, API keys, OAuth tokens, webhooks, or personal data of any kind. Projects that require local credentials resolve them externally (e.g., via `~/.config/credentials/` / `CONFIG_DIR`), never from tracked repository folders.
 - Use mock data or ephemeral fixtures (`tmp_path` / `:memory:`) in tests — unit tests must not call live external endpoints.
 - Write all code, docstrings, comments, and technical documentation in English with full type annotations on variables and function signatures.
-- Keep `AUDIT.md` synchronized when modifying code, data models, configuration, scripts, tests, or workflows, unless explicitly bypassed.
+- In repositories that maintain an `AUDIT.md`, keep it synchronized when modifying code, data models, configuration, scripts, tests, or workflows, unless explicitly bypassed.
 
 ## Quality Gates
 
-All contributions must pass the project's local quality checks before opening a Pull Request. Refer to the individual repository's `CONTRIBUTING.md` or `Makefile` for the exact commands. CI will enforce all gates automatically — PRs that fail any gate will not be merged.
+All contributions must pass the project's local quality checks before opening a Pull Request. Refer to the individual repository's `CONTRIBUTING.md` or `Makefile` for the exact commands (typically `ruff`, `mypy --strict`, `pytest`, and `pip-audit`). CI will enforce all gates automatically — PRs that fail any gate will not be merged.
 
 ## Pull Request Workflow
 
