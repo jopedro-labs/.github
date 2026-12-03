@@ -1,6 +1,6 @@
 # jopedro-labs
 
-Personal engineering organization — financial management systems, market data scrapers/clients, shared Python utilities, and quantitative automation tooling.
+Personal engineering organization — financial management systems, market data scrapers/clients, personal workflow automation, shared Python utilities, and quantitative tooling.
 
 ## Projects
 
@@ -9,6 +9,7 @@ Personal engineering organization — financial management systems, market data 
 | **core-lib** *(private)* | ![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square) ![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=python&logoColor=white) ![Type Check](https://img.shields.io/badge/types-mypy%20strict-2A6DB2?style=flat-square&logo=python&logoColor=white) ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![GNU Make](https://img.shields.io/badge/env-GNU%20Make-active?style=flat-square&logo=gnu-make&logoColor=white) ![MIT License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square) | Shared private Python support library providing logging, safe file I/O, Google Drive v3 and Discord clients, an autonomous AI quality/gap evaluation utility, a local `systemd`-scheduled Google Drive API discovery monitor, and automated CI quality gates. |
 | **finances-data** *(private)* | ![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square) ![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=python&logoColor=white) ![Type Check](https://img.shields.io/badge/types-mypy%20strict-2A6DB2?style=flat-square&logo=python&logoColor=white) ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![GNU Make](https://img.shields.io/badge/env-GNU%20Make-active?style=flat-square&logo=gnu-make&logoColor=white) ![MIT License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square) | Market data library and canary monitoring suite with a JustETF scraper, Yahoo Finance client, immutable domain models (`finances_data.models`), scheduled health checks, and AI quality gap evaluation. |
 | **finances-manager** *(private)* | ![Python 3.13+](https://img.shields.io/badge/python-3.13+-3776AB?style=flat-square&logo=python&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square) ![SQLite](https://img.shields.io/badge/database-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![Google Drive](https://img.shields.io/badge/Google_Drive-4285F4?style=flat-square&logo=googledrive&logoColor=white) ![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=python&logoColor=white) ![Type Check](https://img.shields.io/badge/types-mypy%20strict-2A6DB2?style=flat-square&logo=python&logoColor=white) ![Security](https://img.shields.io/badge/security-Bandit-black?style=flat-square) ![Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![GNU Make](https://img.shields.io/badge/env-GNU%20Make-active?style=flat-square&logo=gnu-make&logoColor=white) ![MIT License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square) | Investment portfolio manager combining XTB screenshot extraction via Gemini Vision, SQLite persistence (`data/finances.db`), deterministic quality/exposure/projection pipelines, `analyst` and `reporter` agents, and Markdown/HTML report generation. |
+| **gmail-workflow-manager** *(private)* | ![Python 3.13+](https://img.shields.io/badge/python-3.13+-3776AB?style=flat-square&logo=python&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square) ![Gmail API](https://img.shields.io/badge/Gmail_API-EA4335?style=flat-square&logo=gmail&logoColor=white) ![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white) ![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=ruff&logoColor=white) ![Type Check](https://img.shields.io/badge/types-mypy%20strict-2A6DB2?style=flat-square&logo=python&logoColor=white) ![Security](https://img.shields.io/badge/security-Bandit-black?style=flat-square) ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![GNU Make](https://img.shields.io/badge/env-GNU%20Make-active?style=flat-square&logo=gnu-make&logoColor=white) ![MIT License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square) | Declarative Gmail workflow manager built on `jopedro-core-lib[gmail]` for automated label reconciliation, `INBOX` triage protection, age-based non-destructive cleanup (`TRASH`), and Obsidian daily Markdown reporting. |
 
 ### `core-lib` Modules & Workflows
 
@@ -32,12 +33,19 @@ Personal engineering organization — financial management systems, market data 
 - 📝 **Decision Report & Agents:** Synthesizes consolidated Markdown or HTML reports (`make report` / `make report-html`) grounded in prerequisite reports and governed by `data/rules.md`, `analyst`, and `reporter` agents.
 - 🔒 **Credential & Data Isolation:** Resolves credentials centrally via `core_lib.config` (`~/.config/credentials/` / `CONFIG_DIR`) and keeps databases, snapshots, reports, broker screenshots, and `.env` excluded from Git.
 
+### `gmail-workflow-manager` Workflows & Safeguards
+
+- 🏷️ **Declarative Triage & Label Reconciliation:** Synchronizes inbound Gmail filter definitions (`config/gmail-filters.yml`) and base workflow policies (`config/rules.base.yml`) via `core_lib.gmail`, automatically archiving routine GitHub PRs and Issues (`GitHub/PRs`, `GitHub/Issues`) and routing SSH key creation alerts (`GitHub/Keys`).
+- 🛡️ **`INBOX` Protection & Priority Retention:** Preserves `STARRED` messages and protected labels (`GitHub/Runs Failed`) in `INBOX` as `IMPORTANT` and unread so CI/workflow failures remain actionable.
+- 🧹 **Non-Destructive Age Disposal (`cleaner`):** Moves aged notifications (`>= 7` days) matching configured filter rules strictly to `TRASH` while safeguarding `STARRED` items.
+- 📓 **Obsidian Reporting & `systemd` Automation:** Appends execution audit logs to daily Markdown files (`YYYY-MM-DD.md`) in the configured Obsidian vault (`skip_empty_runs: true`) and runs periodically via user-scoped `systemd` timers (`gmail-workflow@.timer`) with deterministic exit codes (`0`–`3`)[cite: 5].
+
 ## About
 
-Personal engineering organization focused on Python automation, financial data pipelines, quantitative portfolio tooling, and strict CI/CD quality gates across repositories.
+Personal engineering organization focused on Python automation, financial data pipelines, quantitative portfolio tooling, personal workflow orchestration, and strict CI/CD quality gates across repositories[cite: 5].
 
 ---
 
 Developed and maintained by **João Pedro** ([@JoPedro15](https://github.com/JoPedro15)).
 
-> *Fueled by Espresso, CrossFit WODs, and powered by Gemini AI.* ☕🏋️‍♂️🤖
+> *Fueled by Espresso, CrossFit WODs, and powered by Gemini AI.* ☕🏋️‍♂️🤖[cite: 5]
