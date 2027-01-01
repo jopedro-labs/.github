@@ -11,3 +11,12 @@ Thumbs.db
 # Local Artifacts
 .artifacts/
 
+# Secrets & Local Credentials
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+credentials*.json
+token*.json

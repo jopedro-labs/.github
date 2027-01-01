@@ -41,37 +41,50 @@
   <main>
     <header>
       <h1>Privacy Policy</h1>
+      <p><strong>Last Updated:</strong> 2027-01-01</p>
       <p>
         This Privacy Policy applies to personal automation tools and applications maintained
-        under the <strong>jopedro-labs</strong> organization that use Google Drive OAuth2
-        synchronization.
+        under the <strong>jopedro-labs</strong> organization that use Google OAuth2 integrations
+        (including Google Drive synchronization and, where explicitly enabled by the user, Gmail
+        workflow automation).
       </p>
     </header>
 
-    <section aria-labelledby="sync-scope">
-      <h2 id="sync-scope">Scope of Google Drive OAuth2 Synchronization</h2>
+    <section aria-labelledby="oauth-scope">
+      <h2 id="oauth-scope">Scope of Google OAuth2 Integrations</h2>
       <p>
-        When authorized by the user through Google OAuth2, synchronization is strictly limited
-        to the user's own personal Google Drive account and covers only the following
-        application data:
+        When authorized by the user through Google OAuth2, access is strictly limited to the
+        user's own personal Google account and covers only the scopes explicitly enabled for the
+        active tool:
       </p>
       <ul>
         <li>
-          <strong>Database files:</strong> Local application databases synchronized for personal
-          backup and cross-device continuity.
+          <strong>Google Drive synchronization:</strong> Limited to user-authorized application
+          data, including local database files synchronized for backup and cross-device
+          continuity, user-managed JSON configuration files, and generated local reports or
+          summaries.
         </li>
         <li>
-          <strong>JSON configuration files:</strong> User-managed application settings and
-          workflow configurations.
+          <strong>Gmail workflow automation (optional):</strong> When explicitly enabled by the
+          user, limited to user-configured label reconciliation, inbox triage, and
+          non-destructive workflow processing within the user's own Gmail account.
         </li>
         <li>
-          <strong>Reports:</strong> Generated local reports and summaries exported by the
-          application.
+          <strong>Strict data boundary:</strong> No contacts, calendar data, or unrelated Google
+          Drive files or messages outside the user's explicit configuration are intentionally
+          accessed, indexed, or collected.
         </li>
       </ul>
+    </section>
+
+    <section aria-labelledby="limited-use">
+      <h2 id="limited-use">Google API Services User Data Policy</h2>
       <p>
-        No other Google account data, emails, contacts, or unrelated Google Drive files are
-        intentionally accessed, indexed, or collected by the synchronization workflow.
+        Use and transfer to any other app of information received from Google APIs will adhere
+        to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy"
+           rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
       </p>
     </section>
 
@@ -79,8 +92,8 @@
       <h2 id="storage-retention">Storage and Retention Boundaries</h2>
       <ul>
         <li>
-          <strong>User-controlled storage:</strong> All synchronized data remains exclusively
-          within the user's local environment and the user's own Google Drive storage.
+          <strong>User-controlled storage:</strong> All synchronized and processed data remains
+          exclusively within the user's local environment and the user's own Google account.
         </li>
         <li>
           <strong>No external developer servers:</strong> The maintainer operates no third-party
@@ -89,8 +102,10 @@
         </li>
         <li>
           <strong>Retention and deletion:</strong> Data is retained only for as long as the user
-          keeps it locally or in Google Drive. Users may delete synchronized files at any time
-          and revoke OAuth2 permissions directly from their Google Account security settings.
+          keeps it locally or in their Google account. Users may delete synchronized files at
+          any time and revoke OAuth2 permissions directly at
+          <a href="https://myaccount.google.com/permissions"
+             rel="noopener noreferrer">Google Account Permissions</a>.
         </li>
         <li>
           <strong>Local credentials:</strong> OAuth2 client credentials and tokens remain under
@@ -106,16 +121,16 @@
       <h2 id="no-third-party">No Third-Party Sale or Advertising Sharing</h2>
       <ul>
         <li>
-          User data accessed through Google Drive OAuth2 is never sold, rented, traded, or
-          transferred to third parties.
+          User data accessed through Google OAuth2 is never sold, rented, traded, or transferred
+          to third parties.
         </li>
         <li>
           User data is never used for advertising, behavioral profiling, or third-party
           analytics.
         </li>
         <li>
-          Data transmission occurs solely between the user's local runtime and Google Drive APIs
-          under the user's authorized OAuth2 session.
+          Data transmission occurs solely between the user's local runtime and Google APIs under
+          the user's authorized OAuth2 session.
         </li>
       </ul>
     </section>

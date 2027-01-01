@@ -1,0 +1,113 @@
+name: CI
+
+permissions: {}
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  docs-and-hygiene:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Verify trailing LF on non-empty tracked files
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import subprocess
+          import sys
+
+          files = subprocess.check_output(
+              ["git", "ls-files", "-z"], text=False
+          ).split(b"\x00")
+          missing: list[str] = []
+          for raw in files:
+              if not raw:
+                  continue
+              path = pathlib.Path(raw.decode("utf-8"))
+              data = path.read_bytes()
+              if data and not data.endswith(b"\n"):
+                  missing.append(str(path))
+          if missing:
+              print("Missing trailing LF:", ", ".join(missing), file=sys.stderr)
+              sys.exit(1)
+          print("Trailing LF check passed.")
+          PY
+
+      - name: Verify PRIVACY.md and docs/privacy.html parity
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          md = pathlib.Path("PRIVACY.md").read_text(encoding="utf-8")
+          html = pathlib.Path("docs/privacy.html").read_text(encoding="utf-8")
+
+          md_date = re.search(r"\*\*Last Updated:\*\*\s*(\d{4}-\d{2}-\d{2})", md)
+          html_date = re.search(
+              r"<strong>Last Updated:</strong>\s*(\d{4}-\d{2}-\d{2})", html
+          )
+          if not md_date or not html_date or md_date.group(1) != html_date.group(1):
+              print("Last Updated date mismatch between PRIVACY.md and docs/privacy.html",
+                    file=sys.stderr)
+              sys.exit(1)
+
+          md_headings = re.findall(r"^##\s+(.+)$", md, flags=re.MULTILINE)
+          html_headings = [
+              re.sub(r"\s+", " ", h).strip()
+              for h in re.findall(r"<h2[^>]*>(.*?)</h2>", html, flags=re.DOTALL)
+          ]
+          if md_headings != html_headings:
+              print("Section heading mismatch:", md_headings, "!=", html_headings,
+                    file=sys.stderr)
+              sys.exit(1)
+
+          required_urls = [
+              "https://developers.google.com/terms/api-services-user-data-policy",
+              "https://myaccount.google.com/permissions",
+          ]
+          for url in required_urls:
+              if url not in md or url not in html:
+                  print(f"Missing required URL in privacy docs: {url}", file=sys.stderr)
+                  sys.exit(1)
+
+          print(f"Privacy parity check passed (Last Updated: {md_date.group(1)}).")
+          PY
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks CLI (pinned v8.30.1 with SHA256 verification)
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          set -euo pipefail
+          ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          URL="https://github.com/gitleaks/gitleaks/releases/download"
+          URL="${URL}/v${GITLEAKS_VERSION}/${ARCHIVE}"
+          curl -fsSL "${URL}" -o "/tmp/${ARCHIVE}"
+          echo "${GITLEAKS_SHA256}  /tmp/${ARCHIVE}" | sha256sum --check -
+          tar -xzf "/tmp/${ARCHIVE}" -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          sudo chmod +x /usr/local/bin/gitleaks
+          rm -f "/tmp/${ARCHIVE}"
+          gitleaks version
+
+      - name: Run Gitleaks scan
+        run: gitleaks detect --source . --redact --verbose
